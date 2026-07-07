@@ -1,4 +1,4 @@
-# campusline — anonymous stranger chat, restricted to your campus
+# campusline : anonymous stranger chat, restricted to your campus
 
 Text-only Omegle for one college. Access requires a nitw.ac.in Google
 account (one-tap OAuth, no passwords). Strangers stay anonymous to each
@@ -11,7 +11,7 @@ so bans stick.
 - **To the server:** pseudonymous. At login we compute
   `HMAC-SHA256(email, PEPPER)` and discard the email. The database holds
   only that hash. Even the operator cannot recover an email from it.
-- **Messages:** RAM only, gone when the chat ends — except the last 20
+- **Messages:** RAM only, gone when the chat ends - except the last 20
   messages of a reported conversation, stored as evidence.
 - **Enforcement:** 3 distinct reporters within 24h → automatic 24h ban.
   Banned hash = banned email, forever the same hash, so new sessions,
@@ -20,7 +20,7 @@ so bans stick.
 Tradeoff made deliberately: hash-only identity means you can ban an
 abuser but can never learn who they are. If you need the ability to
 escalate serious incidents to authorities, store the email encrypted
-instead of hashed (swap `userKeyFromEmail` in auth.js) — less private,
+instead of hashed (swap `userKeyFromEmail` in auth.js) : less private,
 more enforceable. Pick one and say so in your UI.
 
 ## Files
