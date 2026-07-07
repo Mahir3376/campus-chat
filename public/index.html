@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Chat — talk to strangers at NITW</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ AUTH SCREEN ============ -->
+  <section id="gate" class="screen active">
+    <header class="landing-header">
+      <h1 class="logo">campus<span>line</span></h1>
+      <p class="online"><span id="online-count-gate">–</span> online now</p>
+    </header>
+
+    <div class="landing-card">
+      <p class="tagline">Talk to strangers on your campus.</p>
+      <p class="subline">Verify once with your college Google account. One tap,
+        no password, no signup form.</p>
+
+      <div id="google-btn" class="google-btn-slot"></div>
+      <p id="gate-error" class="error" hidden></p>
+
+      <div class="privacy-box">
+        <p class="privacy-title">How anonymous is this, exactly?</p>
+        <p>The person you chat with never sees who you are. We never store your
+        email — only a one-way fingerprint of it, so bans on abusive accounts
+        actually stick. Messages live in memory and vanish when the chat ends;
+        the only exception is the last 20 messages of a conversation someone
+        reports, kept as evidence.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LANDING (post-auth) ============ -->
+  <section id="landing" class="screen">
+    <header class="landing-header">
+      <h1 class="logo">campus<span>line</span></h1>
+      <p class="online"><span id="online-count">–</span> online now</p>
+    </header>
+
+    <div class="landing-card">
+      <p class="tagline">You're verified. You're anonymous to strangers.</p>
+
+      <label class="field-label" for="interests">What do you want to talk about? <em>(optional)</em></label>
+      <div class="tag-editor">
+        <div id="tag-list" class="tag-list"></div>
+        <input id="interests" type="text" autocomplete="off"
+               placeholder="Add an interest and press Enter" />
+      </div>
+
+      <div class="start-row">
+        <button id="start-chat" class="btn btn-primary">Start chatting</button>
+      </div>
+
+      <p class="legal">Be decent. Three independent reports gets an account
+        auto-banned for 24 hours.</p>
+    </div>
+  </section>
+
+  <!-- ============ CHAT SCREEN ============ -->
+  <section id="chat" class="screen">
+    <div class="text-panel">
+      <div id="status-bar" class="status-bar">Connecting…</div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div id="typing" class="typing" hidden>Stranger is typing…</div>
+
+      <div class="composer">
+        <button id="new-btn" class="btn btn-ghost" title="Find a new stranger">New</button>
+        <input id="msg-input" type="text" placeholder="Say something…"
+               autocomplete="off" disabled />
+        <button id="send-btn" class="btn btn-primary" disabled>Send</button>
+      </div>
+      <div class="under-row">
+        <button id="stop-btn" class="btn btn-ghost danger">Stop</button>
+        <button id="report-btn" class="btn btn-ghost danger">Report</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
